@@ -1,4 +1,4 @@
-# 📄 Document Intelligence — RAG Pipeline with Evaluation
+# 📄 Document Intelligence our RAG Pipeline 
 
 A production-style RAG system that ingests PDF documents, stores embeddings in ChromaDB, retrieves relevant context using hybrid search (Vector + BM25), generates answers via Groq Llama 3.3, and evaluates response quality using RAGAS metrics.
 
@@ -196,24 +196,3 @@ curl -X POST http://localhost:8000/api/query \
 - **ChromaDB** — Zero-config local vector DB, perfect for prototyping
 - **RAGAS** — Industry-standard RAG evaluation, reference-free metrics
 
----
-
-## Docker
-
-```bash
-docker build -t rag-assistant .
-docker run -p 8000:8000 -p 8501:8501 --env-file .env rag-assistant
-```
-
----
-
-## Inspired By
-
-- [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) (26k+ stars) — Fusion retrieval & evaluation patterns
-- [Zlash65/rag-bot-fastapi](https://github.com/Zlash65/rag-bot-fastapi) — FastAPI + Streamlit production architecture
-
----
-
-## License
-
-MIT
