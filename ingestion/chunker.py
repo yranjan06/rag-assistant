@@ -8,8 +8,8 @@ Three chunking strategies for comparison.
 Trade-offs documented in README.
 """
 
-from langchain.schema import Document
-from langchain.text_splitter import (
+from langchain_core.documents import Document
+from langchain_text_splitters import (
     RecursiveCharacterTextSplitter,
     TokenTextSplitter,
 )
@@ -63,10 +63,9 @@ def chunk_semantic(docs: list[Document], embedding_model=None) -> list[Document]
         from langchain_experimental.text_splitter import SemanticChunker
 
         if embedding_model is None:
-            from langchain_community.embeddings import HuggingFaceEmbeddings
-            embedding_model = HuggingFaceEmbeddings(
-                model_name="sentence-transformers/all-MiniLM-L6-v2"
-            )
+            from core.config import EMBEDDING_MODEL
+            from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
+            embedding_model = FastEmbedEmbeddings(model_name=EMBEDDING_MODEL)
 
         splitter = SemanticChunker(
             embeddings=embedding_model,

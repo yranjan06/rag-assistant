@@ -4,7 +4,7 @@ Handles creating, loading, and querying the vector database.
 """
 
 from langchain_community.vectorstores import Chroma
-from langchain.schema import Document
+from langchain_core.documents import Document
 from core.config import CHROMA_DIR
 
 

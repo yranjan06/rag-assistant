@@ -1,16 +1,12 @@
 """
-Embedding layer using HuggingFace sentence-transformers.
-Uses all-MiniLM-L6-v2 — free, fast, and good enough for most RAG use cases.
+Embedding layer using FastEmbed (ONNX).
+Uses all-MiniLM-L6-v2 — free, fast, and light.
 """
 
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 from core.config import EMBEDDING_MODEL
 
 
-def get_embedding_model() -> HuggingFaceEmbeddings:
-    """Return a HuggingFace embedding model instance."""
-    return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL,
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True},
-    )
+def get_embedding_model() -> FastEmbedEmbeddings:
+    """Return a FastEmbed embedding model instance (No PyTorch/LZMA dependencies)."""
+    return FastEmbedEmbeddings(model_name=EMBEDDING_MODEL)

@@ -1,7 +1,7 @@
 """Tests for retrieval module."""
 
 import pytest
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 
 def test_chunk_fixed():

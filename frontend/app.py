@@ -9,8 +9,8 @@ import streamlit as st
 
 API_URL = "http://localhost:8000/api"
 
-st.set_page_config(page_title="Document Intelligence — RAG Assistant", layout="wide")
-st.title("Document Intelligence — RAG Assistant")
+st.set_page_config(page_title="Document Intelligence", layout="wide")
+st.title("Document Intelligence")
 st.caption("Upload PDFs, ask questions, get grounded answers with source citations.")
 
 # --- Sidebar: Upload ---
@@ -25,7 +25,7 @@ with st.sidebar:
                 resp = requests.post(f"{API_URL}/ingest", files=files, timeout=120)
                 if resp.status_code == 200:
                     data = resp.json()
-                    st.success(f"{data['message']} — {data['num_chunks']} chunks created.")
+                    st.success(f"{data['message']} | {data['num_chunks']} chunks created.")
                 else:
                     st.error(f"Error: {resp.json().get('detail', 'Unknown error')}")
             except requests.ConnectionError:
@@ -55,7 +55,7 @@ for msg in st.session_state.messages:
         if "sources" in msg:
             with st.expander("Source Chunks"):
                 for src in msg["sources"]:
-                    st.markdown(f"**{src['source']}** (Page {src['page']}) — Score: {src['score']}")
+                    st.markdown(f"**{src['source']}** (Page {src['page']}) | Score: {src['score']}")
                     st.text(src["content"])
                     st.divider()
 
@@ -68,7 +68,7 @@ if question := st.chat_input("Ask a question about your documents..."):
 
     # Get answer
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
+        with st.spinner("Retrieving information..."):
             try:
                 resp = requests.post(
                     f"{API_URL}/query",
@@ -84,7 +84,7 @@ if question := st.chat_input("Ask a question about your documents..."):
                     # Show sources
                     with st.expander("Source Chunks"):
                         for src in data["sources"]:
-                            st.markdown(f"**{src['source']}** (Page {src['page']}) — Score: {src['score']}")
+                            st.markdown(f"**{src['source']}** (Page {src['page']}) | Score: {src['score']}")
                             st.text(src["content"])
                             st.divider()
 

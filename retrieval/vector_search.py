@@ -3,7 +3,7 @@ Pure vector similarity search using ChromaDB.
 Uses cosine similarity on embeddings to find the most relevant chunks.
 """
 
-from langchain.schema import Document
+from langchain_core.documents import Document
 from langchain_community.vectorstores import Chroma
 from core.config import TOP_K
 

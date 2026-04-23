@@ -1,4 +1,4 @@
-# 📄 Document Intelligence our RAG Pipeline 
+# 📄 Document Intelligence
 
 A production-style RAG system that ingests PDF documents, stores embeddings in ChromaDB, retrieves relevant context using hybrid search (Vector + BM25), generates answers via Groq Llama 3.3, and evaluates response quality using RAGAS metrics.
 
@@ -6,32 +6,7 @@ A production-style RAG system that ingests PDF documents, stores embeddings in C
 
 ---
 
-## Architecture
 
-```
-┌──────────────┐     ┌──────────────────┐     ┌──────────────┐
-│   Streamlit  │────▶│  FastAPI Backend  │────▶│  Groq LLM    │
-│   Frontend   │◀────│  /ingest /query   │◀────│  Llama 3.3   │
-└──────────────┘     └────────┬─────────┘     └──────────────┘
-                              │
-                    ┌─────────┴─────────┐
-                    │                   │
-              ┌─────▼─────┐     ┌──────▼──────┐
-              │  ChromaDB  │     │  BM25 Index  │
-              │  (Vector)  │     │  (Keyword)   │
-              └─────┬──────┘     └──────┬──────┘
-                    │                   │
-                    └─────────┬─────────┘
-                              │
-                     ┌────────▼────────┐
-                     │  Hybrid Fusion  │
-                     │  (α-weighted)   │
-                     └─────────────────┘
-```
-
-**Flow:** PDF → PyMuPDF Extract → Chunk (3 strategies) → Embed (MiniLM-L6-v2) → Store (ChromaDB) → Retrieve (Hybrid) → Generate (Groq) → Evaluate (RAGAS)
-
----
 
 ## Evaluation Results (RAGAS)
 
@@ -54,7 +29,7 @@ Comparison of chunking + retrieval strategies on sample corpus:
 |---|---|
 | PDF Parsing | PyMuPDF |
 | Chunking | Fixed / Recursive / Semantic (3 strategies compared) |
-| Embeddings | sentence-transformers/all-MiniLM-L6-v2 (free, local) |
+| Embeddings | FastEmbed (ONNX-based, bypasses PyTorch & LZMA dependency issues) |
 | Vector DB | ChromaDB |
 | Keyword Search | BM25 via rank-bm25 |
 | LLM | Groq Llama 3.3 70B |
@@ -94,7 +69,6 @@ rag-assistant/
 │   ├── test_retrieval.py
 │   └── test_eval.py
 ├── data/sample_docs/      # Place your PDFs here
-├── Dockerfile
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -192,9 +166,7 @@ curl -X POST http://localhost:8000/api/query \
 ### Why These Choices
 
 - **Groq Llama 3.3** — Fast inference, free tier, consistent with other projects
-- **MiniLM-L6-v2** — Free, runs on CPU, good quality for its size
+- **FastEmbed** — Bypasses PyTorch and LZMA dependency hell on MacOS. Uses ONNX runtime for blazing fast, lightweight local embeddings.
 - **ChromaDB** — Zero-config local vector DB, perfect for prototyping
 - **RAGAS** — Industry-standard RAG evaluation, reference-free metrics
-
-
-note : Gemini genrated readme.md file .
+- **LangChain 0.3** — Decoupled architecture (`langchain_core` and `langchain_text_splitters`) to avoid massive dependency bloat.
