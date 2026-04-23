@@ -196,3 +196,5 @@ curl -X POST http://localhost:8000/api/query \
 - **ChromaDB** — Zero-config local vector DB, perfect for prototyping
 - **RAGAS** — Industry-standard RAG evaluation, reference-free metrics
 
+
+note : Gemini genrated readme.md file .
