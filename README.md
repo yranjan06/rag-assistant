@@ -81,7 +81,7 @@ rag-assistant/
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/yourusername/rag-assistant.git
+git clone https://github.com/yranjan06/rag-assistant.git
 cd rag-assistant
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
