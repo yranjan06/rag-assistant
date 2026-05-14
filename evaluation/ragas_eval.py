@@ -62,20 +62,50 @@ def format_results_table(results: dict) -> str:
     return "\n".join(lines)
 
 
-# --- Sample eval data for testing ---
-SAMPLE_EVAL_DATA = [
-    {
-        "question": "What is retrieval augmented generation?",
-        "answer": "RAG is a technique that combines information retrieval with text generation to produce more accurate and grounded responses.",
-        "contexts": [
-            "Retrieval Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from a knowledge base and using them as context for generation.",
-            "RAG systems typically consist of a retriever component and a generator component working together.",
-        ],
-    },
+import requests
+
+# --- Real eval data testing ---
+REAL_TEST_QUESTIONS = [
+    "What is the main topic of the uploaded document?",
+    "What are the key benefits mentioned in the text?",
+    "What are the mentioned projects in the text?",
+    "what are the tech stack used in the projects mentioned in the text?",
+    "what are the skills required for the projects mentioned in the text?",
 ]
 
 
-if __name__ == "__main__":
-    print("Running RAGAS evaluation on sample data...")
-    results = run_evaluation(SAMPLE_EVAL_DATA)
+def evaluate_real_system():
+    eval_data = []
+    
+    print("Gathering responses from the real RAG pipeline API...")
+    for question in REAL_TEST_QUESTIONS:
+        try:
+            # Hit your real running backend API
+            response = requests.post(
+                "http://localhost:8000/api/query",
+                json={"question": question, "retrieval_method": "hybrid", "top_k": 3}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                eval_data.append({
+                    "question": question,
+                    "answer": data["answer"],
+                    "contexts": [source["text"] for source in data.get("sources", [])]
+                })
+            else:
+                print(f"Failed to query: {question}. Status Code: {response.status_code}")
+        except Exception as e:
+            print(f"Error querying backend for '{question}': {e}")
+            
+    if not eval_data:
+        print("No evaluation data gathered. Is the FastAPI backend running?")
+        return
+
+    print("Running RAGAS evaluation on real data...")
+    results = run_evaluation(eval_data)
     print("\n" + format_results_table(results))
+
+
+if __name__ == "__main__":
+    evaluate_real_system()

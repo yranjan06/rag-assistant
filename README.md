@@ -81,14 +81,28 @@ rag-assistant/
 
 ## Quick Start
 
-### 1. Clone & Setup
+### 1. Setup Environment (Recommended: Python 3.11 with `uv`)
+
+Since deep learning libraries (like `onnxruntime` used by `fastembed`) may not yet have pre-built wheels for the bleeding-edge Python versions (like Python 3.14), we highly recommend using **Python 3.11**. 
+
+We also recommend using **`uv`** for lightning-fast installation.
 
 ```bash
 git clone https://github.com/yourusername/rag-assistant.git
 cd rag-assistant
-python -m venv venv
+
+# 1. Install uv (if you haven't already)
+# curl -LsSf https://astral.sh/uv/install.sh | sh
+# OR: pip install uv
+
+# 2. Create a Python 3.11 virtual environment
+uv venv --python 3.11 venv
+
+# 3. Activate the environment
 source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+
+# 4. Install dependencies instantly
+uv pip install -r requirements.txt
 ```
 
 ### 2. Configure
