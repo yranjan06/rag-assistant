@@ -74,6 +74,9 @@ rag-assistant/
 └── README.md
 ```
 
+
+<img width="10081" height="3089" alt="Untitled-2026-05-13-0536" src="https://github.com/user-attachments/assets/f91580f6-9d77-4549-8d49-6230c7f2fdfd" />
+
 ---
 
 ## Quick Start
