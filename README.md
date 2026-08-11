@@ -88,7 +88,7 @@ Since deep learning libraries (like `onnxruntime` used by `fastembed`) may not y
 We also recommend using **`uv`** for lightning-fast installation.
 
 ```bash
-git clone https://github.com/yourusername/rag-assistant.git
+git clone https://github.com/yranjan06/rag-assistant.git
 cd rag-assistant
 
 # 1. Install uv (if you haven't already)
